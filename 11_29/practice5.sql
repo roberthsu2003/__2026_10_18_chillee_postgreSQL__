@@ -78,6 +78,45 @@ CREATE TABLE order_items (
     PRIMARY KEY (order_id, product_id)  -- 複合主鍵：同一張訂單的同一項商品只會有一筆紀錄
 );
 
+BEGIN;
+
+-- 第一批
+INSERT INTO stores (store_id, name, address, region, phone) VALUES
+    (1, '台北信義店', '台北市信義區忠孝東路五段', '北部', '02-2720-1111'),
+    (2, '台中逢甲店', '台中市西屯區逢甲路',       '中部', '04-2451-4444');
+
+INSERT INTO categories (category_id, name) VALUES
+    (1, '義式咖啡'),
+    (2, '現烤點心');
+
+INSERT INTO customers (customer_id, name, phone, gender, joined_on) VALUES
+    (1, '曾怡君', '0973-000-001', '女', '2023-03-27');
+
+-- 第二批
+
+INSERT INTO staff (staff_id, name, store_id, title, hired_on, salary) VALUES
+    (1, '張志明', 1, '店長', '2021-03-01', 52000),
+    (2, '陳美玲', 1, '正職咖啡師', '2022-07-15', 38000);
+
+INSERT INTO products (product_id, category_id, name, price, cost, launched_on) VALUES
+    (101, 1, '經典拿鐵',     95, 35, '2023-01-01'),
+    (102, 2, '法式經典可頌', 65, 25, '2023-01-01');
+
+-- 第三批
+
+INSERT INTO orders (order_id, order_date, order_time, store_id, staff_id, customer_id, payment_method, status) VALUES
+    (1001, '2024-03-01', '09:30', 1, 2, 1,    '信用卡', '已完成'),
+    (1002, '2024-03-01', '10:15', 1, 2, NULL, '現金',   '已完成');  -- 散客
+
+-- 第四批
+    
+INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
+    (1001, 101, 2, 95),  -- 拿鐵 2 杯
+    (1001, 102, 1, 65),  -- 可頌 1 個
+    (1002, 101, 1, 95);
+
+COMMIT;
+
 
 
 
