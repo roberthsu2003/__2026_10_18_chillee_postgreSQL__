@@ -18,3 +18,15 @@ SELECT
     customization->>'sugar'            AS 兩個箭頭,
     pg_typeof(customization->>'sugar') AS 兩個箭頭的型別
 FROM coffee_orders;
+
+SELECT item_name
+FROM coffee_orders
+WHERE customization->>'sugar' = '半糖';
+
+SELECT customization->'toppings'->>0 AS 第一個加料
+FROM coffee_orders
+WHERE item_name = '黑糖拿鐵';
+
+SELECT item_name, base_price - 5 AS 折扣後
+FROM coffee_orders
+WHERE (customization->>'bring_cup')::BOOLEAN = true;
