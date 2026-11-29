@@ -18,3 +18,12 @@ INSERT INTO promo_items VALUES
 
 SELECT m.name AS 菜單品項, p.discount_price AS 特價 
 FROM menu_items m INNER JOIN promo_items p ON m.name = p.name ;
+
+SELECT m.name AS 菜單品項, p.discount_price AS 特價 
+FROM menu_items m LEFT JOIN promo_items p ON m.name = p.name ;
+
+SELECT m.name AS 菜單品項, p.discount_price AS 特價 
+FROM menu_items m RIGHT JOIN promo_items p ON m.name = p.name ;
+
+SELECT m.name AS 菜單品項, p.discount_price AS 特價 
+FROM menu_items m FULL JOIN promo_items p ON m.name = p.name ;
