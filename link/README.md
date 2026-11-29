@@ -41,4 +41,7 @@ https://www.youtube.com/watch?v=LKgUOUhn30Q
 ## 2026_11_29_早上
 https://www.youtube.com/watch?v=6agb3dUWeJg
 
+## 2026_11_29_下午
+https://www.youtube.com/watch?v=E2uRf72OVBM
+
 ---
