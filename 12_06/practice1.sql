@@ -20,3 +20,14 @@ FROM staff
 GROUP BY title
 ORDER BY 平均月薪 DESC;
 
+SELECT 
+	s.name AS 門市,
+	COUNT(DISTINCT o.order_id ) AS 訂單數,
+	SUM(i.quantity * i.unit_price ) AS 營業額
+FROM orders o
+	JOIN stores s ON o.store_id = s.store_id 
+	JOIN order_items i ON o.order_id = i.order_id
+WHERE o.status = '已完成'
+GROUP BY s.name
+ORDER BY 營業額;
+
