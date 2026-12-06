@@ -31,3 +31,12 @@ WHERE o.status = '已完成'
 GROUP BY s.name
 ORDER BY 營業額;
 
+SELECT
+    TO_CHAR(o.order_date, 'YYYY-MM') AS 月份,
+    SUM(i.quantity * i.unit_price)   AS 營業額
+FROM orders o
+JOIN order_items i ON o.order_id = i.order_id
+WHERE o.status = '已完成'
+GROUP BY TO_CHAR(o.order_date, 'YYYY-MM')
+ORDER BY 月份;
+
