@@ -45,3 +45,8 @@ https://www.youtube.com/watch?v=6agb3dUWeJg
 https://www.youtube.com/watch?v=E2uRf72OVBM
 
 ---
+
+## 2026_12_06_早上
+https://www.youtube.com/watch?v=_uGfEXVIpfM
+
+---
