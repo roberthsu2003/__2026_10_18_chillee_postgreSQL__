@@ -40,3 +40,15 @@ WHERE o.status = '已完成'
 GROUP BY TO_CHAR(o.order_date, 'YYYY-MM')
 ORDER BY 月份;
 
+SELECT 
+	p."name" AS 商品,
+	SUM(i.quantity) AS 銷量
+FROM order_items i
+	JOIN products p ON i.product_id  = p.product_id 
+	JOIN orders o ON  i.order_id  = o.order_id
+WHERE o.status = '已完成'
+GROUP BY p.name
+HAVING SUM(i.quantity) > 60
+ORDER BY 銷量 DESC;
+
+
