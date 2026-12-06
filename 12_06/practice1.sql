@@ -12,3 +12,11 @@ SELECT
 	COUNT(DISTINCT customer_id) AS 來消費過的會員人數
 FROM orders
 
+SELECT 
+	title AS 職稱,
+	COUNT(*) AS 人數,
+	ROUND(AVG(salary)) AS 平均月薪
+FROM staff
+GROUP BY title
+ORDER BY 平均月薪 DESC;
+
